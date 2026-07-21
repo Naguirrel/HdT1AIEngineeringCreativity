@@ -1,0 +1,22 @@
+{
+  "name": "shop502-cart-tui",
+  "version": "1.0.0",
+  "description": "Shop 502 - TUI para carrito de compras anónimo (POC)",
+  "type": "module",
+  "main": "src/tui.js",
+  "bin": {
+    "shop502": "bin/shop502.js"
+  },
+  "scripts": {
+    "start": "node bin/shop502.js",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "build": "pkg bin/shop502.js --target node22-linux-x64 --output dist/shop502"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.10",
+    "@yao-pkg/pkg": "^6.21.0",
+    "vitest": "^4.1.10"
+  }
+}
