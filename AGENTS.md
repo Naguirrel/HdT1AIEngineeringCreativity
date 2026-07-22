@@ -43,7 +43,6 @@ class), input parsing in `src/cli.js`, and the interactive loop in `src/tui.js` 
 
 ## Workflow
 
-- GitHub Flow: create a branch from `main` → commit → PR → review by a teammate who is not the
-  author → merge after CI passes. Configure branch protection on `main` in GitHub before merging
-  so direct pushes are blocked. CI runs tests on every PR and on push to `main`; CD builds and
+- GitHub Flow: no direct pushes to `main`. Branch → commit → PR → review by a teammate who is
+  not the author → merge. CI runs tests on every PR and on push to `main`; CD builds and
   uploads the binary to GitHub Artifacts on merge to `main`.
