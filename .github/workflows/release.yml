@@ -1,0 +1,34 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [node22-linux-x64, node22-win-x64, node22-macos-x64]
+        include:
+          - target: node22-linux-x64
+            output: shop502-linux
+          - target: node22-win-x64
+            output: shop502-win.exe
+          - target: node22-macos-x64
+            output: shop502-macos
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npx pkg bin/shop502.js --target ${{ matrix.target }} --output dist/${{ matrix.output }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.output }}
+          path: dist/${{ matrix.output }}
