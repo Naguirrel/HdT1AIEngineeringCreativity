@@ -56,4 +56,5 @@ en cada merge a `main` y los publica en GitHub Artifacts.
 
 Este repo sigue [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow):
 ramas de feature desde `main`, PR obligatoria, revisión de al menos otro desarrollador que no
-sea el autor, y merge solo después de que la CI pase. `main` está protegida contra push directo.
+sea el autor, y merge solo después de que la CI pase. Para aplicar esta regla en GitHub, se debe
+configurar branch protection en `main` y bloquear el push directo antes de mergear.
